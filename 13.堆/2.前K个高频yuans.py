@@ -26,19 +26,17 @@ from math import gcd, inf
 
 
 class Solution:
-    
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
         """哈希表 + 快排"""
 
         hashmap = {}
 
         for num in nums:
-
             if num not in hashmap:
                 hashmap[num] = 1
                 continue
             hashmap[num] += 1
-        return sorted(hashmap, key= lambda x: hashmap[x] ,reverse= True)[:k]
+        return sorted(hashmap, key=lambda x: hashmap[x], reverse=True)[:k]
 
     def topKFrequent2(self, nums: list[int], k: int) -> list[int]:
 
@@ -53,7 +51,7 @@ class Solution:
             elif freq > heap[0][0]:
                 heapreplace(heap, (freq, num))
 
-        return [num for freq, num in heap ]
+        return [num for freq, num in heap]
 
     def topKFrequent3(self, nums: list[int], k: int) -> list[int]:
         """哈希表 + 桶排序"""
@@ -63,9 +61,8 @@ class Solution:
         buckets = [[] for _ in range(len(nums) + 1)]
 
         for num, freq in hashmap.items():
-
             buckets[freq].append(num)
-        
+
         ans = []
 
         for freq in range(len(nums), 0, -1):
@@ -77,13 +74,6 @@ class Solution:
 
         return ans
 
-
-                
-
-
-
-
-
     def solve(self) -> None:
         nums = [1, 1, 1, 2, 2, 3]
         k = 2
@@ -94,6 +84,8 @@ class Solution:
         nums = [1, 2, 1, 2, 1, 2, 3, 1, 3, 2]
         k = 2
         print(self.topKFrequent(nums, k))
+
+
 if __name__ == "__main__":
     solution = Solution()
     solution.solve()
