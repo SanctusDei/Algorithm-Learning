@@ -95,7 +95,7 @@ class Solution:
             
             
 
-
+    
     def solve(self) -> None:
         pass
 
