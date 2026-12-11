@@ -63,6 +63,7 @@ class Solution:
                 left = mid + 1
             else:
                 right = mid - 1
+        return 1
 
     def findKthLargest3(self, nums: list[int], k: int) -> int:
         """随机化快速选择 + 三路分区"""
@@ -97,6 +98,8 @@ class Solution:
                 left = gt + 1
             else:
                 return nums[target]
+
+        return 1
 
     def solve(self) -> None:
         nums = [3, 2, 1, 5, 6, 4]
