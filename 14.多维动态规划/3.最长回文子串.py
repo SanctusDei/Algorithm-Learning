@@ -5,10 +5,10 @@ Homepage: https://github.com/SanctusDei
 
 Problem: 最长回文子串
 Link: https://leetcode.cn/problems/longest-palindromic-substring/?envType=study-plan-v2&envId=top-100-liked
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Tags: String, Two Pointers
+Approach: Expand Around Center
+Time Complexity: O(n^2)
+Space Complexity: O(n)
 """
 
 from bisect import bisect_left, bisect_right
