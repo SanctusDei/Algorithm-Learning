@@ -3,12 +3,12 @@ Author: SanctusDei
 Email: jiahaog006@gmail.com
 Homepage: https://github.com/SanctusDei
 
-Problem: 最小路径和
-Link: https://leetcode.cn/problems/minimum-path-sum/?envType=study-plan-v2&envId=top-100-liked
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Problem: 64. 最小路径和（Minimum Path Sum）
+Link: https://leetcode.cn/problems/minimum-path-sum/
+Tags: Array, Matrix, Dynamic Programming
+Approach: 2D Dynamic Programming
+Time Complexity: O(m * n)
+Space Complexity: O(m * n)
 """
 
 from bisect import bisect_left, bisect_right
