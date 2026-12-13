@@ -78,6 +78,48 @@ class Solution:
 
         return s[start : start + max_len]
 
+    def longestPalindrome3(self, s: str) -> str:
+        """Manacher算法"""
+        if not s:
+            return ""
+
+        t = "#" + "#".join(s) + "#"
+        n = len(t)
+
+        p = [0] * n
+
+        center = right = 0
+        best_center = max_len = 0
+
+        for i in range(n):
+            # 利用已有回文串的对称性
+            if i < right:
+                mirror = 2 * center - i
+                p[i] = min(p[mirror], right - i)
+
+            # 从已知回文半径的外侧继续扩展
+            while (
+                i - p[i] - 1 >= 0
+                and i + p[i] + 1 < n
+                and t[i - p[i] - 1] == t[i + p[i] + 1]
+            ):
+                p[i] += 1
+
+            # 更新最右回文边界
+            if i + p[i] > right:
+                center = i
+                right = i + p[i]
+
+            # 记录最长回文串
+            if p[i] > max_len:
+                best_center = i
+                max_len = p[i]
+
+        # 将处理后的下标映射回原始字符串
+        start = (best_center - max_len) // 2
+
+        return s[start : start + max_len]
+
     def solve(self) -> None:
 
         s = "babad"
