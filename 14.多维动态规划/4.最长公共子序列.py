@@ -65,6 +65,9 @@ class Solution:
         text1 = "abc"
         text2 = "def"
         print(self.longestCommonSubsequence(text1, text2))
+        text1 = "intention"
+        text2 = "exenution"
+        print(self.longestCommonSubsequence(text1, text2))
 
 
 if __name__ == "__main__":
