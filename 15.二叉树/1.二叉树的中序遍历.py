@@ -30,6 +30,26 @@ class TreeNode:
         self.left = left
         self.right = right
 
+    def create(self, nums: list[int]) -> TreeNode | None:
+        n = len(nums)
+        if not n:
+            return None
+        root = TreeNode(nums[0])
+        q = deque([root])
+        i = 1
+        while i < n:
+            node = q.popleft()
+            if nums[i] is not None:
+                node.left = TreeNode(nums[i])
+                q.append(node.left)
+            i += 1
+            if i < n and nums[i] is not None:
+                node.right = TreeNode(nums[i])
+                q.append(node.right)
+            i += 1
+
+        return root
+
 
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
