@@ -5,10 +5,10 @@ Homepage: https://github.com/SanctusDei
 
 Problem: 岛屿数量
 Link: https://leetcode.cn/problems/number-of-islands/description/?envType=study-plan-v2&envId=top-100-liked
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Tags: Graph, DFS, Matrix
+Approach: Depth-First Search (DFS), Flood Fill
+Time Complexity: O(m * n)
+Space Complexity: O(m * n)
 """
 
 from bisect import bisect_left, bisect_right
@@ -55,6 +55,30 @@ class Solution:
                     continue
                 dfs(i, j)
                 ans += 1
+        return ans
+
+    def numIslands2(self, grid: list[list[str]]) -> int:
+
+        m, n = len(grid), len(grid[0])
+        ans = 0
+
+        direction = ((-1, 0), (1, 0), (0, -1), (0, 1))
+
+        def dfs(row: int, col: int) -> None:
+            grid[row][col] = "0"
+
+            for dx, dy in direction:
+                x, y = row + dx, col + dy
+
+                if 0 <= x < m and 0 <= y < n and grid[x][y] == "1":
+                    dfs(x, y)
+
+        for i in range(m):
+            for j in range(n):
+                if grid[i][j] == "1":
+                    dfs(i, j)
+                    ans += 1
+
         return ans
 
     def solve(self) -> None:
