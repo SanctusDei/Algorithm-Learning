@@ -4,11 +4,11 @@ Email: jiahaog006@gmail.com
 Homepage: https://github.com/SanctusDei
 
 Problem: 腐烂的橘子
-Link:
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Link: https://leetcode.com/problems/rotting-oranges/
+Tags: Array, Matrix, BFS
+Approach: Multi-source BFS + Level-order Traversal
+Time Complexity: O(mn)
+Space Complexity: O(mn)
 """
 
 from bisect import bisect_left, bisect_right
@@ -35,7 +35,7 @@ class Solution:
                     q.append((i, j))
                 elif grid[i][j] == 1:
                     k += 1
-        ans = -0
+        ans = 0
 
         while q and k:
             for _ in range(len(q)):
