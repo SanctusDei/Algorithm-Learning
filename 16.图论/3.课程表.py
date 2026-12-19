@@ -5,10 +5,10 @@ Homepage: https://github.com/SanctusDei
 
 Problem: 课程表
 Link: https://leetcode.cn/problems/course-schedule/description/?envType=study-plan-v2&envId=top-100-liked
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Tags: Graph, DFS, Topological Sort
+Approach: DFS with Three-Color Marking (Cycle Detection)
+Time Complexity: O(V + E)
+Space Complexity: O(V + E)
 """
 
 from bisect import bisect_left, bisect_right
