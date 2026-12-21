@@ -5,10 +5,10 @@ Homepage: https://github.com/SanctusDei
 
 Problem: 两两交换链表中的节点
 Link: https://leetcode.cn/problems/swap-nodes-in-pairs/description/?envType=study-plan-v2&envId=top-100-liked
-Tags:
-Approach:
-Time Complexity: O()
-Space Complexity: O()
+Tags: Linked List, Recursion, Iteration
+Approach: Iteration with Dummy Node
+Time Complexity: O(n)
+Space Complexity: O(1)
 """
 
 from bisect import bisect_left, bisect_right
